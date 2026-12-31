@@ -13,7 +13,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let onFlag=()=>{};const flag=k=>{if(!S.f[k]){S.f[k]=1;save();onFlag()}};
 
 /* דמויות. w = תנוחה רחבה עם יד מושטת */
-const WHO={noa:'נועה',bit:"פרופ' ביט"},pic=(f,alt='')=>`<img src="img/${f}.webp" class="${/left|right/.test(f)?'w':''}" alt="${alt}">`;
+/* הדמות עומדת מימין לבועה, ולכן היא תמיד פונה שמאלה. flip הופך תמונות של נועה שצוירו כשהיא פונה ימינה */
+const WHO={noa:'נועה',bit:"פרופ' ביט"},pic=(f,alt='')=>`<img src="img/${f}.webp" class="${/left|right/.test(f)?'w':''}${/^noa(-think|-right)?$/.test(f)?' flip':''}" alt="${alt}">`;
 const guide=(f,html)=>`<div class="guide">${pic(f,WHO[f.split('-')[0]])}<div class="bub"><b class="n">${WHO[f.split('-')[0]]}</b><div>${html}</div></div></div>`;
 const talk=(m,cl)=>{const f=cl=='ok'?'noa':cl=='no'?'bit-think':'bit-left';return `<div class="talk">${pic(f)}<div class="bub"><b class="n">${WHO[f.split('-')[0]]}</b>${m}</div></div>`};
 const say=(el,m,cl='')=>{el.className='msg '+cl;el.innerHTML=m?talk(m,cl):''};

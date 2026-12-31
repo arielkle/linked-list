@@ -79,3 +79,4 @@ body:has(.map) #app{flex:1;min-height:0}.map{height:100%;display:flex;flex-direc
 .sky{flex:1;min-height:0;display:flex;justify-content:center;background:linear-gradient(#021334 0%,#001234 10%,#001436 20%,#011537 30%,#01183b 40%,#011738 50%,#02183b 60%,#031a40 70%,#04214c 80%,#052755 90%,#03234f 100%)}.sky>svg{height:100%;width:auto;max-width:100%;aspect-ratio:1672/941;-webkit-mask:linear-gradient(90deg,#0000,#000 3%,#000 98%,#0000);mask:linear-gradient(90deg,#0000,#000 3%,#000 98%,#0000)}
 body:has(.map) footer{flex:none;padding:clamp(6px,1.2vh,14px) 0;font-size:16px;line-height:1.4}body:has(.map) footer img{width:clamp(48px,8vh,72px);height:clamp(48px,8vh,72px)}
 body:has(.map) footer .wrap>div{display:flex;flex-wrap:wrap;gap:0 22px}}
+.flip{transform:scaleX(-1)}
