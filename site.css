@@ -15,7 +15,7 @@ button:hover,.btn:hover{background:#f5c75c22}.main{background:var(--gold);color:
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
 /* מפה: האיור של אריאל, ועליו המספרים, השמות והחיצים */
-.map{background:#020c30}.map .ttl{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between;padding-block:22px 18px}.map .ttl p{font-size:20px;font-weight:600;margin:6px 0 0}.map>svg{width:100%;height:auto}
+.map{background:#020c30}.map .ttl{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between;padding-block:22px 18px}.map .ttl p{font-size:20px;font-weight:600;margin:6px 0 0}.sky>svg{width:100%;height:auto;display:block}
 .map a:focus-visible{outline:none}.map a:focus-visible .ring,.map a:hover .ring{stroke:var(--teal);stroke-width:9;opacity:1}.map .now .ring{animation:glow 2.4s ease-in-out infinite}@keyframes glow{50%{opacity:.25}}
 /* ראש התחנה */
 .top{background:#5c1c33;padding:clamp(20px,3vw,34px) 0}.top p{margin:8px 0 0;font-size:20px;font-weight:600}
@@ -71,3 +71,11 @@ pre,x-o,.fill,.fill select,.mem,.slot button,.pool button,.cmd button,textarea{f
 @media(max-width:600px){#sheet td x-o{font-size:14px;overflow-wrap:anywhere;white-space:normal}}
 .calls{margin:14px 0}.calls td{padding:7px 8px}@media(max-width:600px){.calls{font-size:16px}.calls td x-o{font-size:14px}}
 .calls .now td{background:#3a4a86}.calls .now td:first-child{box-shadow:inset -4px 0 var(--gold)}
+/* במחשב עמוד המפה נכנס כולו למסך, בלי גלילה: הכותרת והכיתוב התחתון מתכווצים, והמפה ממלאת את מה שנשאר */
+@media(min-width:901px) and (min-height:440px){
+body:has(.map){height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#020c30}
+body:has(.map) #app{flex:1;min-height:0}.map{height:100%;display:flex;flex-direction:column}
+.map .ttl{flex:none;padding-block:clamp(6px,1.6vh,18px)}.map .ttl h1{font-size:clamp(28px,5vh,46px);line-height:1.15;margin:0}.map .ttl p{font-size:clamp(16px,2.2vh,20px);margin:2px 0 0}
+.sky{flex:1;min-height:0;display:flex;justify-content:center;background:linear-gradient(#021334 0%,#001234 10%,#001436 20%,#011537 30%,#01183b 40%,#011738 50%,#02183b 60%,#031a40 70%,#04214c 80%,#052755 90%,#03234f 100%)}.sky>svg{height:100%;width:auto;max-width:100%;aspect-ratio:1672/941;-webkit-mask:linear-gradient(90deg,#0000,#000 3%,#000 98%,#0000);mask:linear-gradient(90deg,#0000,#000 3%,#000 98%,#0000)}
+body:has(.map) footer{flex:none;padding:clamp(6px,1.2vh,14px) 0;font-size:16px;line-height:1.4}body:has(.map) footer img{width:clamp(48px,8vh,72px);height:clamp(48px,8vh,72px)}
+body:has(.map) footer .wrap>div{display:flex;flex-wrap:wrap;gap:0 22px}}
