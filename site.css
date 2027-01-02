@@ -82,9 +82,10 @@ body:has(.map) footer .wrap>div{display:flex;flex-wrap:wrap;gap:0 22px}}
 .flip{transform:scaleX(-1)}
 
 /* תחנה 12: מלבני השאלות והחלונית של כל שאלה. בטלפון הדמויות עומדות מעל הבועה */
-.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}.qs button{min-height:76px;font-size:19px;background:var(--bg);text-wrap:balance}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.qs button{min-height:76px;font-size:19px;background:var(--bg);text-wrap:balance}
 .ask{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}.ask.both{grid-template-columns:auto minmax(0,1fr) auto}
 .ask>img{height:270px;width:auto;filter:drop-shadow(0 0 7px #a9c8ff66)}.ask .bub{justify-self:stretch;font-size:19px}.ask .bub p{margin-bottom:10px}.ask .bub x-o{font-size:1em}
 .ask.both>img.w{height:225px}.ask.both .bub::after{content:"";position:absolute;left:-14px;top:50%;margin-top:-9px;border:9px solid transparent;border-right:15px solid var(--paper);border-left:0}
 @media(max-width:600px){.qs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.qs button{padding:8px 10px;font-size:17px}
 .ask,.ask.both{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 24px}.ask>img,.ask.both>img.w{height:170px;width:auto}.ask .bub{order:3;width:100%;font-size:18px}.ask .bub::before{right:50%;top:-14px;margin:0 -9px 0 0;border:9px solid transparent;border-bottom:15px solid var(--paper);border-top:0}.ask.both .bub::before{right:30%}.ask.both .bub::after{left:30%;top:-14px;margin:0;border:9px solid transparent;border-bottom:15px solid var(--paper);border-top:0}}
+#sheet .row:has(+.ask){flex-wrap:nowrap;align-items:flex-start}#sheet .row:has(+.ask) button{flex:none}
